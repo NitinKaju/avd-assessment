@@ -1,0 +1,85 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AVD Associate Assessment</title><style>body{font:16px system-ui,Arial;background:#f1f5f9;color:#17263d;margin:0}main{max-width:850px;margin:auto;padding:22px}header,.card,#results{background:white;border-radius:14px;padding:22px;margin:14px 0;box-shadow:0 2px 10px #dbe3ee}h1{color:#12477b}h2{font-size:19px}.muted{color:#566579}.opt{display:block;border:1px solid #d6e0eb;border-radius:9px;padding:11px;margin:8px 0;cursor:pointer}.opt:has(input:checked){background:#e6f2ff;border-color:#2478c9}input[type=checkbox],input[type=radio]{width:18px;height:18px;vertical-align:middle;margin-right:9px}button{border:0;background:#1463aa;color:white;padding:13px 22px;border-radius:8px;font-size:16px;cursor:pointer}button.secondary{background:#53647b}button:focus,input:focus{outline:3px solid #edb94d}#results{display:none} .correct{border-left:5px solid #178451}.wrong{border-left:5px solid #c93d3d}.pill{font-weight:700;color:#1463aa}#progress{position:sticky;top:0;background:#dbeafe;padding:12px;border-radius:8px;z-index:2}#score{font-size:30px;font-weight:bold;color:#12477b} @media print{button,#progress{display:none!important}body{background:white}.card{box-shadow:none;break-inside:avoid}}</style></head><body><main><header><h1>Azure Virtual Desktop (AVD)</h1><p>Associate Knowledge Assessment | 60 questions | Beginner to intermediate</p><label>Associate name <input id="name" required placeholder="Enter name" style="padding:10px;max-width:95%"></label><p class="muted">Choose one answer unless the question says “Select all that apply.” You can leave questions blank. After submission, see your score, every selected answer, and the correct answers. No practical troubleshooting required.</p></header><div id="progress" aria-live="polite">0 of 60 answered</div><form id="exam"></form><div class="card" id="actions"><button id="submit" type="button">Complete exam & view results</button><p class="muted">Results are calculated in this browser. A detailed CSV report downloads automatically after submission. No responses are uploaded or stored online. Keep the report and share it with your evaluator.</p></div><section id="results" aria-live="polite"><h2>Assessment results</h2><p id="score"></p><p id="summary"></p><button type="button" onclick="window.print()">Print / save results as PDF</button> <button type="button" id="downloadAgain">Download CSV report again</button> <button type="button" class="secondary" id="retry">Start again</button><div id="review"></div></section></main><script>
+const raw=[
+['What does AVD stand for?','Azure Virtual Desktop|Azure Virtual Device|Advanced Virtual Desktop|Azure Verified Directory','0'],
+['What is the main purpose of AVD?','Host websites only|Deliver virtual desktops and apps to users|Replace Azure subscriptions|Store backups only','1'],
+['Where do Azure-hosted AVD session host VMs run?','On user laptops|In Azure|Only in office server rooms|In Outlook','1'],
+['How can users access AVD? (Select all that apply)','Supported desktop client|Supported web client|Azure invoice|Supported mobile client','0,1,3'],
+['What is a virtual desktop?','A remotely hosted desktop environment|An HDMI monitor|A USB drive|A printer queue','0'],
+['What does an AVD session host provide?','A VM running user desktops or apps|An invoice|A domain registrar|A meeting recording','0'],
+['What is a host pool?','A collection of session hosts|A collection of mailboxes|A storage folder|A password vault','0'],
+['What does an AVD workspace do?','Organizes published resources for users|Resets passwords|Creates Azure regions|Replaces identities','0'],
+['What does an application group define?','Published desktops/apps and assignments|Disk encryption algorithm|Invoice owner|Cable type','0'],
+['Which resources can AVD publish? (Select all that apply)','Full desktop|RemoteApp|Physical monitor|Business app as RemoteApp','0,1,3'],
+['How does RemoteApp differ from a full desktop?','It shows an individual app instead of the whole desktop|It is only for printers|It runs without a host|There is no difference','0'],
+['What is a pooled host pool for?','Sharing host capacity among users|Assigning physical laptops|Only backups|Public websites','0'],
+['What is a personal host pool for?','Dedicated desktop assignment|Public kiosk only|Teams channels|File archive','0'],
+['What does multi-session mean?','Multiple users can have separate sessions on one supported host|Multiple monitors are required|Multiple disks|Each user needs a separate VM','0'],
+['Which Windows edition supports AVD multi-session?','Windows 11 Enterprise multi-session|Windows Home|Android TV|macOS Server','0'],
+['What is a user session?','A user’s desktop/app environment on a host|An Azure region|A subnet|An invoice','0'],
+['What is the Azure portal used for?','Viewing and managing Azure resources|Sending SMS|Editing BIOS|Buying furniture','0'],
+['Which are core AVD components? (Select all that apply)','Host pool|Application group|Workspace|Session hosts','0,1,2,3'],
+['What is an Azure subscription?','A billing and management boundary|A wallpaper|A keyboard layout|A printer driver','0'],
+['What is a resource group?','A logical Azure resource container|A login screen|A Teams chat|A rack','0'],
+['Why does Azure region selection matter?','Geography, latency and compliance|Wallpaper|User surname|Word font','0'],
+['What does VM size affect?','CPU and memory capacity|Email address|Workspace name|Bookmarks','0'],
+['What is an OS image used for?','Base OS and optional applications|Encrypting email subjects|Creating invoices|Setting calendars','0'],
+['Why use a golden image?','Consistency across hosts|Disable all sign-ins|Replace host pools|Avoid updates forever','0'],
+['What is an Azure VNet?','A private network boundary|An app store|A profile folder|An icon','0'],
+['What is a subnet?','An address range inside a VNet|A Word role|A Windows theme|An invoice line','0'],
+['Why is DNS important?','Resolving service and domain names|Brightness|Automatic licenses|Keyboard language','0'],
+['Why is identity integration needed?','Authentication of users and hosts|Monitor refresh|Automatic app replacement|No networking','0'],
+['Which identity services can be relevant? (Select all that apply)','Microsoft Entra ID|Active Directory Domain Services|Microsoft Entra Domain Services|Paint','0,1,2'],
+['What is MFA?','Verification with an additional factor|A multi-CPU VM|A second monitor|A virtual disk','0'],
+['Why assign users to an application group?','To grant access to published resources|To expand VM disks|To change region|To install extensions','0'],
+['What does Azure RBAC manage?','Administrative permissions on Azure resources|Wallpapers|IP allocation|Monitor size','0'],
+['What is least privilege?','Grant only required access|Make everyone Owner|Share admin passwords|Disable logs','0'],
+['What does an AVD client do?','Connect to assigned desktops and apps|Create invoices|Replace antivirus|Host websites','0'],
+['What is a client resource feed?','A list of assigned published resources|A disk snapshot|A firewall rule|A license key','0'],
+['What happens when a user disconnects instead of signing out?','The session may continue running|The VM is deleted|The profile is deleted|The VM deallocates','0'],
+['Which are normal user steps? (Select all that apply)','Sign in to a supported client|Open assigned resource|Save work and sign out|Change subscription owner','0,1,2'],
+['What is FSLogix used for?','Roaming profile containers|Replacing RBAC|Creating VNets|Buying licenses','0'],
+['Where are FSLogix profile containers commonly stored?','Supported SMB file share|USB stick only|Email draft|Desktop shortcut','0'],
+['Why manage profiles in pooled AVD?','Users may move between hosts and need consistent settings|Make all users admins|Replace authentication|Stop updates','0'],
+['What is Azure Files?','Managed file share service|Wallpaper library|Email client|GPU driver','0'],
+['How do user profiles differ from the host OS disk?','Profiles hold user settings; OS disk holds the operating system|They are identical|OS disk is email|Profile is subscription','0'],
+['What does capacity scaling mean?','Adjust host capacity to demand|Increase monitor size|Rename workspace|Change password','0'],
+['Why use autoscale?','Manage capacity and potentially reduce costs|Fix all application errors|Remove networking|Unlimited CPU','0'],
+['What is drain mode?','Prevent new sessions on a host|Delete host pool|Reset passwords|Move Azure region','0'],
+['What does load balancing do?','Distributes new sessions among hosts|Compresses files|Enforces passwords|Names DNS domains','0'],
+['What does breadth-first load balancing do?','Spreads new sessions across hosts|Fills one host first|Always picks oldest VM|Creates personal desktops','0'],
+['What does depth-first load balancing do?','Fills hosts toward capacity before using more|Spreads evenly|Disables hosts|Only RemoteApps','0'],
+['What does an Available session host status generally mean?','Host is registered and available subject to configuration|VM deleted|User signed out of Azure|Workspace hidden','0'],
+['Why review active sessions?','Understand usage and coordinate maintenance|Read private files|Change salaries|Bypass authentication','0'],
+['What is AVD Insights for?','Monitoring usage and performance|Replacing identity|Issuing Windows licenses|Providing keyboards','0'],
+['What helps with capacity planning? (Select all that apply)','Concurrent users|Application resource needs|Peak usage hours|Wallpaper color','0,1,2'],
+['Why patch session hosts?','Security and reliability|Create users automatically|Remove backups|Replace subscriptions','0'],
+['What can Intune do for supported AVD hosts?','Device configuration and app management|Invoice processing|Physical cabling|Create birthdays','0'],
+['Why test apps before image rollout?','Verify required applications work|Remove permissions|Guarantee zero cost|Change region','0'],
+['Why plan backup and recovery?','Protect important data and configuration|Improve resolution|Replace pools daily|Avoid sign-in','0'],
+['Which are security good practices? (Select all that apply)','MFA|Least-privilege admin access|Updates and endpoint protection|Share admin passwords','0,1,2'],
+['What does VM deallocation generally do?','Stops VM compute charges, though other costs may remain|Deletes all resources|Signs out one user|Disables MFA','0'],
+['What should precede a production host pool change?','Review approval, impact and maintenance window|Delete hosts|Grant Owner to everyone|Ignore sessions','0'],
+['What should an entry-level AVD administrator understand?','Resources, access, sessions, capacity and safe procedures|OS kernel development|Replacing cloud services|Guaranteeing zero incidents','0']
+];
+const questions=raw.map(([q,o,a],i)=>({q,opts:o.split('|'),answer:a.split(',').map(Number),multi:a.includes(','),id:i}));
+// Fixed deterministic option order keeps scoring reliable and results reproducible.
+const exam=document.getElementById('exam');const progress=document.getElementById('progress');const letters='ABCD';
+questions.forEach((item,i)=>{const sec=document.createElement('section');sec.className='card';sec.innerHTML=`<h2>${i+1}. ${item.q}</h2><p class="muted">${item.multi?'Select all that apply':'Select one answer'}</p>`;item.opts.forEach((opt,j)=>{const lab=document.createElement('label');lab.className='opt';const inp=document.createElement('input');inp.type=item.multi?'checkbox':'radio';inp.name='q'+i;inp.value=j;inp.addEventListener('change',update);lab.append(inp,document.createTextNode(letters[j]+'. '+opt));sec.append(lab)});exam.append(sec)});
+function selected(i){return [...document.querySelectorAll(`[name=q${i}]:checked`)].map(x=>Number(x.value)).sort((a,b)=>a-b)}
+function update(){const n=questions.filter((_,i)=>selected(i).length>0).length;progress.textContent=`${n} of 60 answered`;}
+function same(a,b){return a.length===b.length&&a.every((v,i)=>v===b[i])}
+
+function csvCell(value){return '"'+String(value).replace(/"/g,'""')+'"'}
+let latestCsv='',latestFilename='';
+function downloadReport(){if(!latestCsv)return;const blob=new Blob(['\uFEFF'+latestCsv],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=latestFilename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}
+document.getElementById('downloadAgain').addEventListener('click',downloadReport);
+
+document.getElementById('submit').addEventListener('click',()=>{if(!document.getElementById('name').value.trim()){alert('Enter associate name before submitting.');document.getElementById('name').focus();return;}let score=0;const review=document.getElementById('review');review.replaceChildren();questions.forEach((item,i)=>{const s=selected(i),ok=same(s,item.answer);if(ok)score++;const div=document.createElement('div');div.className='card '+(ok?'correct':'wrong');const h=document.createElement('h3');h.textContent=`${i+1}. ${item.q} — ${ok?'Correct':'Incorrect'}`;const yours=document.createElement('p');yours.textContent='Your answer: '+(s.length?s.map(j=>letters[j]+'. '+item.opts[j]).join('; '):'Not answered');const right=document.createElement('p');right.textContent='Correct answer: '+item.answer.map(j=>letters[j]+'. '+item.opts[j]).join('; ');div.append(h,yours,right);review.append(div)});document.getElementById('score').textContent=`${score}/60  •  ${(score/60*100).toFixed(1)}%`;document.getElementById('summary').textContent=`Associate: ${document.getElementById('name').value.trim()||'Not provided'} | Correct: ${score} | Incorrect/unanswered: ${60-score}`;const name=document.getElementById('name').value.trim()||'Not provided';
+const completed=new Date().toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'medium'});
+const rows=[['AVD Associate Exam Report'],['Associate',name],['Completed (local time)',completed],['Score',score+' / 60'],['Percentage',(score/60*100).toFixed(1)+'%'],[],['Question','Question text','Selected answer(s)','Correct answer(s)','Result']];
+questions.forEach((q,i)=>{const a=selected(i),label=ids=>ids.length?ids.map(j=>letters[j]+'. '+q.opts[j]).join(' | '):'Not answered';rows.push([i+1,q.q,label(a),label(q.answer),same(a,q.answer)?'Correct':'Incorrect'])});
+latestCsv=rows.map(row=>row.map(csvCell).join(',')).join('\r\n');
+latestFilename='AVD_Exam_Report_'+(name.replace(/[^a-z0-9_-]/gi,'_').slice(0,40)||'Associate')+'_'+new Date().toISOString().slice(0,10)+'.csv';
+downloadReport();
+document.getElementById('results').style.display='block';exam.querySelectorAll('input').forEach(x=>x.disabled=true);document.getElementById('actions').style.display='none';progress.style.display='none';document.getElementById('results').scrollIntoView({behavior:'smooth'});});document.getElementById('retry').addEventListener('click',()=>location.reload());
+</script></body></html>
